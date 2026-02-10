@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ejercicios">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="App de control y programación de ejercicios con temporizador">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <title>Ejercicios - Temporizador</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <div class="header-content">
+                <p class="header-label">REPETICIÓN</p>
+                <h1 class="header-counter">
+                    <span id="currentRep">1</span> / <span id="totalReps">12</span>
+                </h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Settings Panel (visible solo al inicio) -->
+            <section id="settings-panel" class="settings-panel">
+                <div class="card">
+                    <div class="setting-row">
+                        <label for="totalRepsInput">Repeticiones totales</label>
+                        <div class="setting-control">
+                            <button class="btn-stepper" onclick="adjustSetting('totalReps', -1)">−</button>
+                            <input type="number" id="totalRepsInput" value="12" min="1" max="50" readonly>
+                            <button class="btn-stepper" onclick="adjustSetting('totalReps', 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label for="exerciseTimeInput">Tiempo de ejercicio (seg)</label>
+                        <div class="setting-control">
+                            <button class="btn-stepper" onclick="adjustSetting('exerciseTime', -5)">−</button>
+                            <input type="number" id="exerciseTimeInput" value="45" min="10" max="300" step="5" readonly>
+                            <button class="btn-stepper" onclick="adjustSetting('exerciseTime', 5)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label for="restTimeInput">Tiempo de descanso (seg)</label>
+                        <div class="setting-control">
+                            <button class="btn-stepper" onclick="adjustSetting('restTime', -5)">−</button>
+                            <input type="number" id="restTimeInput" value="90" min="10" max="300" step="5" readonly>
+                            <button class="btn-stepper" onclick="adjustSetting('restTime', 5)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timer Cards -->
+            <section class="timer-cards">
+                <div class="timer-card exercise">
+                    <div class="timer-icon">💪</div>
+                    <p class="timer-label">Ejercicio</p>
+                    <p class="timer-value" id="exerciseTime">00:45</p>
+                </div>
+
+                <div class="timer-card rest">
+                    <div class="timer-icon">🧘</div>
+                    <p class="timer-label">Descanso</p>
+                    <p class="timer-value" id="restTime">01:30</p>
+                </div>
+            </section>
+
+            <!-- Total Time Progress -->
+            <section class="total-time-section">
+                <div class="card">
+                    <div class="total-time-header">
+                        <span class="total-time-label">Tiempo total</span>
+                        <span class="total-time-value" id="totalTime">18:20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Control Buttons -->
+        <footer id="control-footer">
+            <div id="controlButtons" class="control-buttons">
+                <button id="startBtn" class="btn btn-primary" onclick="startWorkout()">
+                    COMENZAR
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
